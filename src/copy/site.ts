@@ -106,7 +106,7 @@ export const app = {
       widget: {
         h3: "Count from your home screen",
         body: "Add the Barakah Beads widget and tap + to count without opening the app. Pick the size that fits, in your own colors or over a photo.",
-        alt: "Barakah Beads widgets in seven sizes, each with a + button and a progress bar",
+        alt: "Two Barakah Beads widgets, wide and square, each with a + button and a progress bar",
       },
       designs: {
         h3: "9 more designs, 14 in all",
