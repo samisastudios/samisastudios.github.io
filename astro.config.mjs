@@ -10,14 +10,14 @@ export default defineConfig({
     {
       provider: fontProviders.google(),
       name: "Marcellus",
-      cssVariable: "--font-display",
+      cssVariable: "--font-heading-face",
       weights: [400],
       fallbacks: ["Georgia", "serif"],
     },
     {
       provider: fontProviders.google(),
       name: "Jost",
-      cssVariable: "--font-body",
+      cssVariable: "--font-body-face",
       weights: [400, 500],
       fallbacks: ["system-ui", "sans-serif"],
     },

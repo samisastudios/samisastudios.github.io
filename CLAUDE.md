@@ -18,9 +18,13 @@ npm run preview
 - No prices anywhere (pages, alt text, meta). Free products say "Free".
 - Never write "AI", "AI-generated", "handmade", "hand-drawn". Buyer copy in US English, soft tone.
 - Halal gate: no people, animals or faces in any picture or pattern. No stars or arches (owner 2026-12-11).
-- Look (owner-approved 2026-12-11): dark shade + gold, Marcellus + Jost, gradients, trellis pattern. No burgundy.
+- Look (owner-approved 2026-12-11): burgundy bands + gold, Marcellus + Jost, gradients, trellis pattern.
+  The dark shade (`--color-blend`) only where pictures fade out and behind them (glow, shadows).
   Product covers raw and edge to edge — no device mockups, no padding or frames.
-- All page text lives in `src/copy/site.ts`; tokens in `src/styles/tokens.css` — no hex in components.
+- All page text lives in `src/copy/site.ts`.
+- Tokens in `src/styles/tokens.css` with generic role names (`--color-primary`, `--color-accent`, `--color-blend`,
+  `--gradient-tile-1`…) so a palette swap touches only that file. No hex or rgb in components; tints via
+  `color-mix()` on a token. Shared bands: `.band-primary`, `.band-secondary` (global.css).
 
 ## Products
 

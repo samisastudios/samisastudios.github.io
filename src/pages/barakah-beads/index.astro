@@ -22,7 +22,7 @@ const gallery = [
 ---
 
 <Base title={p.title} description={p.description}>
-  <section class="hero band">
+  <section class="hero band-secondary">
     <Header />
     <div id="main" class="wrap layout">
       <div class="copy">
@@ -30,7 +30,7 @@ const gallery = [
           <Image src={icon} alt="" width={56} height={56} />
           <span class="kicker">{app.name}</span>
         </div>
-        <h1 class="gold-text">{p.h1}</h1>
+        <h1 class="accent-text">{p.h1}</h1>
         <p class="lead">{p.lead}</p>
         <div class="cta"><Button href={app.playUrl} external>{app.get}</Button></div>
       </div>
@@ -70,7 +70,7 @@ const gallery = [
     </section>
 
     <section class="wrap sec">
-      <div class="pro night">
+      <div class="pro band-primary">
         <SectionHead title={p.pro.h2} lead={p.pro.body} />
         <ul>{p.pro.points.map((x) => <li>{x}</li>)}</ul>
       </div>
@@ -86,25 +86,6 @@ const gallery = [
 </Base>
 
 <style>
-  .band {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    color: #eaf1ea;
-    background:
-      radial-gradient(50% 70% at 78% 80%, rgb(64 140 108 / 0.45), transparent 70%),
-      radial-gradient(90% 80% at 0% 0%, var(--green-hi), transparent 70%),
-      linear-gradient(180deg, var(--green), var(--green-lo));
-  }
-  .band::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--trellis);
-    opacity: 0.1;
-    mask-image: radial-gradient(90% 100% at 0% 0%, #000 25%, transparent 75%);
-  }
   .layout {
     display: grid;
     gap: 48px;
@@ -126,19 +107,18 @@ const gallery = [
   }
   h1 {
     max-width: 12ch;
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
-    font-size: var(--h1);
+    font-size: var(--text-h1);
     line-height: 1.02;
-    background-image: linear-gradient(180deg, #fff 40%, #d8e8dc);
   }
   .lead {
     max-width: 46ch;
-    color: var(--on-green-2);
+    color: var(--color-on-secondary-muted);
     font-size: var(--text-lg);
   }
   .sec {
-    padding-top: var(--section);
+    padding-top: var(--space-section);
   }
   .features {
     display: grid;
@@ -152,16 +132,16 @@ const gallery = [
   .rule {
     width: 40px;
     height: 2px;
-    background: var(--gold);
+    background: var(--color-accent);
   }
   article h2 {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: 26px;
     line-height: 1.2;
   }
   article p {
-    color: var(--ink-2);
+    color: var(--color-text-muted);
   }
   .gallery {
     display: flex;
@@ -184,10 +164,10 @@ const gallery = [
     overflow: hidden;
   }
   .pro :global(h2) {
-    color: var(--on-night);
+    color: var(--color-on-primary);
   }
   .pro :global(p) {
-    color: var(--on-night-2);
+    color: var(--color-on-primary-muted);
   }
   .pro ul {
     display: grid;
@@ -208,13 +188,13 @@ const gallery = [
     height: 7px;
     translate: 0 -2px;
     rotate: 45deg;
-    background: var(--gold);
+    background: var(--color-accent);
   }
   .last {
-    padding-bottom: var(--section);
+    padding-bottom: var(--space-section);
   }
   .link {
-    color: var(--gold-ink);
+    color: var(--color-accent-text);
     text-decoration: underline;
     text-underline-offset: 4px;
   }

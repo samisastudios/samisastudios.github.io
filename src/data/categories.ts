@@ -8,7 +8,7 @@ export const categories = [
     blurb: "Celebrations, Ramadan and Eid, cycle care and the weeks after birth.",
     count: (n: number) => `${n} printable planners`,
     icon: "plan",
-    tile: "var(--tile-planners)",
+    tile: "var(--gradient-tile-1)",
   },
   {
     slug: "sticker-kits",
@@ -17,7 +17,7 @@ export const categories = [
     blurb: "Ready-to-cut sticker sheets for journals, planners and jars.",
     count: (n: number) => `${n} ready-to-cut designs`,
     icon: "sticker",
-    tile: "var(--tile-stickers)",
+    tile: "var(--gradient-tile-2)",
   },
   {
     slug: "spreadsheets",
@@ -26,7 +26,7 @@ export const categories = [
     blurb: "Editable Excel tools for your money.",
     count: (n: number) => `${n} editable Excel tools`,
     icon: "sheet",
-    tile: "var(--tile-sheets)",
+    tile: "var(--gradient-tile-3)",
   },
 ] as const;
 

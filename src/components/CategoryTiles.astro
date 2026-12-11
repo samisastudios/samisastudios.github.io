@@ -17,7 +17,7 @@ const tiles = [
     icon: c.icon,
     bg: c.tile,
   })),
-  { href: "/barakah-beads/", label: "Apps", sub: `${app.name}, free`, icon: "beads" as const, bg: "var(--tile-apps)" },
+  { href: "/barakah-beads/", label: "Apps", sub: `${app.name}, free`, icon: "beads" as const, bg: "var(--gradient-tile-4)" },
 ];
 ---
 
@@ -50,15 +50,15 @@ const tiles = [
     padding: clamp(22px, 3vw, 32px);
     border-radius: var(--radius-lg);
     background: var(--bg);
-    color: var(--ivory);
-    transition: transform var(--hover) var(--ease-out);
+    color: var(--color-bg);
+    transition: transform var(--duration-hover) var(--ease-out);
   }
   .tile::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
-    background: var(--grain);
+    background: var(--texture-grain);
     opacity: 0.07;
     mix-blend-mode: overlay;
   }
@@ -71,17 +71,17 @@ const tiles = [
     left: 22px;
     width: 30px;
     height: 30px;
-    color: var(--gold-2);
+    color: var(--color-accent-hi);
   }
   b {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: clamp(22px, 2.4vw, 28px);
     line-height: 1.1;
   }
   span {
     font-size: var(--text-sm);
-    color: rgb(248 242 233 / 0.82);
+    color: color-mix(in srgb, var(--color-bg) 82%, transparent);
   }
   @media (min-width: 860px) {
     .tiles {

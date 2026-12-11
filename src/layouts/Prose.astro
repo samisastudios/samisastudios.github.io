@@ -25,10 +25,10 @@ const { title, description, h1, date } = Astro.props;
   .prose {
     max-width: 700px;
     margin-inline: auto;
-    padding: clamp(40px, 7vw, 88px) var(--gut) var(--section);
+    padding: clamp(40px, 7vw, 88px) var(--space-gutter) var(--space-section);
   }
   h1 {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: clamp(32px, 4.6vw, 48px);
     line-height: 1.1;
@@ -36,13 +36,13 @@ const { title, description, h1, date } = Astro.props;
   }
   .date {
     margin: 10px 0 36px;
-    color: var(--ink-3);
+    color: var(--color-text-subtle);
     font-size: var(--text-sm);
     letter-spacing: 0.04em;
   }
   .prose :global(h2) {
     margin: 40px 0 10px;
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: 25px;
     line-height: 1.25;
@@ -55,10 +55,10 @@ const { title, description, h1, date } = Astro.props;
     padding-left: 22px;
   }
   .prose :global(li::marker) {
-    color: var(--gold-ink);
+    color: var(--color-accent-text);
   }
   .prose :global(a) {
-    color: var(--gold-ink);
+    color: var(--color-accent-text);
     text-decoration: underline;
     text-underline-offset: 3px;
   }

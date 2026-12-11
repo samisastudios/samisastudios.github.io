@@ -17,11 +17,11 @@ const featured = pick(products, homeFeatured);
 ---
 
 <Base title={home.title}>
-  <section class="hero night">
+  <section class="hero band-primary">
     <Header />
     <div id="main" class="wrap intro">
       <span class="kicker">{home.kicker}</span>
-      <h1 class="gold-text">{home.h1}</h1>
+      <h1 class="accent-text">{home.h1}</h1>
       <p>{home.lead}</p>
       <div class="cta">
         <Button href="/shop/">{home.primary}</Button>
@@ -66,16 +66,16 @@ const featured = pick(products, homeFeatured);
   }
   h1 {
     max-width: 14ch;
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
-    font-size: var(--h1);
+    font-size: var(--text-h1);
     line-height: 1.02;
     letter-spacing: -0.01em;
     text-wrap: balance;
   }
   .intro p {
     max-width: 52ch;
-    color: var(--on-night-2);
+    color: var(--color-on-primary-muted);
     font-size: var(--text-lg);
   }
   .cta {
@@ -86,7 +86,7 @@ const featured = pick(products, homeFeatured);
     margin-top: 6px;
   }
   .sec {
-    padding-top: var(--section);
+    padding-top: var(--space-section);
   }
   .all {
     display: flex;
@@ -94,10 +94,10 @@ const featured = pick(products, homeFeatured);
     margin-top: 48px;
   }
   .about {
-    padding-bottom: var(--section);
+    padding-bottom: var(--space-section);
   }
   .mail {
-    color: var(--gold-ink);
+    color: var(--color-accent-text);
     font-size: var(--text-lg);
     text-decoration: underline;
     text-underline-offset: 4px;

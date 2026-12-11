@@ -11,9 +11,9 @@ html {
   scroll-padding-top: 24px;
 }
 body {
-  background: var(--ivory);
-  color: var(--ink);
-  font: var(--text-md) / 1.65 var(--sans);
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: var(--text-md) / 1.65 var(--font-body);
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -30,9 +30,13 @@ ul {
   padding: 0;
 }
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--color-accent);
   outline-offset: 3px;
   border-radius: 6px;
+}
+/* headings on the green band */
+.band-secondary .accent-text {
+  background-image: linear-gradient(180deg, var(--color-on-secondary) 40%, var(--color-on-secondary-fade));
 }
 .skip {
   position: absolute;
@@ -41,16 +45,16 @@ ul {
   z-index: 10;
   padding: 10px 16px;
   border-radius: 8px;
-  background: var(--gold);
-  color: var(--night);
+  background: var(--color-accent);
+  color: var(--color-primary);
 }
 .skip:focus {
   top: 12px;
 }
 .wrap {
-  max-width: var(--max);
+  max-width: var(--width-content);
   margin-inline: auto;
-  padding-inline: var(--gut);
+  padding-inline: var(--space-gutter);
 }
 .sr-only {
   position: absolute;
@@ -60,43 +64,61 @@ ul {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-/* the dark band: gradient, faint trellis, grain */
-.night {
+/* coloured bands: gradient, faint pattern, grain.
+   Primary: burgundy that deepens into the blend shade at the bottom, where pictures fade out.
+   Secondary: the app's green. */
+.band-primary,
+.band-secondary {
   position: relative;
   isolation: isolate;
-  color: var(--on-night);
-  background:
-    radial-gradient(55% 45% at 50% 100%, rgb(92 72 78 / 0.55), transparent 75%),
-    radial-gradient(80% 70% at 50% 0%, var(--night-hi), transparent 70%),
-    linear-gradient(180deg, var(--night) 0%, var(--night-lo) 100%);
 }
-.night::before,
-.night::after {
+.band-primary {
+  color: var(--color-on-primary);
+  background:
+    radial-gradient(80% 70% at 50% 0%, var(--color-primary-hi), transparent 70%),
+    linear-gradient(180deg, var(--color-primary) 0%, var(--color-primary-lo) 70%, var(--color-blend) 100%);
+}
+.band-secondary {
+  overflow: hidden;
+  color: var(--color-on-secondary);
+  background:
+    radial-gradient(50% 70% at 78% 75%, color-mix(in srgb, var(--color-secondary-glow) 45%, transparent), transparent 70%),
+    radial-gradient(90% 80% at 0% 0%, var(--color-secondary-hi), transparent 70%),
+    linear-gradient(180deg, var(--color-secondary), var(--color-secondary-lo));
+}
+.band-primary::before,
+.band-primary::after,
+.band-secondary::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   pointer-events: none;
 }
-.night::before {
-  background: var(--trellis);
+.band-primary::before {
+  background: var(--texture-pattern);
   opacity: 0.12;
   mask-image: radial-gradient(120% 90% at 50% 20%, #000 30%, transparent 80%);
 }
-.night::after {
-  background: var(--grain);
+.band-primary::after {
+  background: var(--texture-grain);
   opacity: 0.06;
   mix-blend-mode: overlay;
 }
+.band-secondary::before {
+  background: var(--texture-pattern);
+  opacity: 0.1;
+  mask-image: radial-gradient(90% 100% at 0% 0%, #000 25%, transparent 75%);
+}
 .kicker {
   display: inline-block;
-  color: var(--gold-2);
+  color: var(--color-accent-hi);
   font-size: 13px;
   letter-spacing: 0.24em;
   text-transform: uppercase;
 }
-.gold-text {
-  background: linear-gradient(180deg, #fff 30%, #f1dcc0);
+.accent-text {
+  background: linear-gradient(180deg, var(--color-on-primary) 30%, var(--color-on-primary-fade));
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

@@ -38,9 +38,9 @@ const middle = Math.floor(products.length / 2);
 <style>
   .row {
     position: relative;
-    max-width: var(--max);
+    max-width: var(--width-content);
     margin: clamp(44px, 6vw, 84px) auto 0;
-    padding-inline: var(--gut);
+    padding-inline: var(--space-gutter);
     display: flex;
     justify-content: center;
     align-items: flex-end;
@@ -56,7 +56,12 @@ const middle = Math.floor(products.length / 2);
     aspect-ratio: 2 / 1;
     translate: -50% 0;
     border-radius: 50%;
-    background: radial-gradient(closest-side, rgb(110 90 96 / 0.45), rgb(60 46 50 / 0.2) 55%, transparent);
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-blend) 70%, transparent),
+      color-mix(in srgb, var(--color-blend) 30%, transparent) 55%,
+      transparent
+    );
     filter: blur(10px);
   }
   .cover {
@@ -75,7 +80,7 @@ const middle = Math.floor(products.length / 2);
     width: clamp(124px, 38vw, 290px);
   }
   .lg img {
-    box-shadow: 0 -30px 90px -20px rgb(0 0 0 / 0.5);
+    box-shadow: var(--shadow-rise);
   }
   .side {
     display: none;

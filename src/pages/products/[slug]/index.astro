@@ -26,7 +26,7 @@ const lead = d.free ? copy.getFree : copy.buy;
 ---
 
 <Base title={`${d.title} · ${brand.name}`} description={d.summary} image={og.src}>
-  <section class="top night">
+  <section class="top band-primary">
     <Header />
     <div id="main" class="wrap layout">
       <div class="pic">
@@ -41,7 +41,7 @@ const lead = d.free ? copy.getFree : copy.buy;
       </div>
       <div class="info">
         <a class="crumb" href={`/shop/${category.slug}/`}>{category.label}</a>
-        <h1 class="gold-text">{d.title}</h1>
+        <h1 class="accent-text">{d.title}</h1>
         <p class="sub">{d.subtitle}</p>
         <p class="meta">
           {itemLabel[d.type]} · {d.format}
@@ -99,23 +99,23 @@ const lead = d.free ? copy.getFree : copy.buy;
   .pic img {
     width: 100%;
     border-radius: var(--radius);
-    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+    box-shadow: var(--shadow-picture);
   }
   .info {
     display: grid;
     align-content: center;
     gap: 16px;
-    color: var(--on-night-2);
+    color: var(--color-on-primary-muted);
   }
   .crumb {
     justify-self: start;
-    color: var(--gold-2);
+    color: var(--color-accent-hi);
     font-size: 13px;
     letter-spacing: 0.24em;
     text-transform: uppercase;
   }
   h1 {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: clamp(36px, 4.8vw, 64px);
     line-height: 1.04;
@@ -123,7 +123,7 @@ const lead = d.free ? copy.getFree : copy.buy;
   }
   .sub {
     font-size: var(--text-lg);
-    color: var(--on-night);
+    color: var(--color-on-primary);
   }
   .meta {
     display: flex;
@@ -136,8 +136,8 @@ const lead = d.free ? copy.getFree : copy.buy;
   .free {
     padding: 2px 12px;
     border-radius: 999px;
-    background: var(--gold);
-    color: var(--night);
+    background: var(--color-accent);
+    color: var(--color-primary);
   }
   .buy {
     display: flex;
@@ -146,7 +146,7 @@ const lead = d.free ? copy.getFree : copy.buy;
     margin-top: 8px;
   }
   .sec {
-    padding-top: var(--section);
+    padding-top: var(--space-section);
   }
   .points {
     display: grid;
@@ -167,12 +167,12 @@ const lead = d.free ? copy.getFree : copy.buy;
     height: 7px;
     translate: 0 -2px;
     rotate: 45deg;
-    background: var(--gold);
+    background: var(--color-accent);
   }
   .back {
     display: flex;
     justify-content: center;
-    padding-block: 64px var(--section);
+    padding-block: 64px var(--space-section);
   }
   @media (min-width: 760px) {
     .points {

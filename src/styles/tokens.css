@@ -1,67 +1,82 @@
 /* Design tokens: the one home for colour, type, space and motion.
-   Look: near-black warm dark with gold light, ivory paper, Marcellus + Jost.
-   Owner rules (2026-12-11): no burgundy, no stars or arches, gradients welcome,
-   pictures edge to edge with no frame around them. */
+   Names say the role, never the colour, so a palette swap only touches this file.
+   Look (owner 2026-12-11): burgundy bands with gold light, ivory paper, Marcellus + Jost.
+   The dark blend shade sits only where pictures fade out and behind them.
+   No stars or arches; pictures edge to edge with no frame. */
 :root {
-  /* paper */
-  --ivory: #f8f2e9;
-  --ivory-2: #f0e6d7;
-  --ink: #1d1517;
-  --ink-2: #54474a;
-  --ink-3: #75686a;
-  --line: #e4d9c9;
+  /* page */
+  --color-bg: #f8f2e9;
+  --color-bg-alt: #f1e7d8;
+  --color-text: #2b0d15;
+  --color-text-muted: #5c3f45;
+  --color-text-subtle: #7d6467;
+  --color-border: #e4d9c9;
 
-  /* the dark shade */
-  --night: #151012;
-  --night-hi: #2c2226;
-  --night-lo: #0a0708;
-  --on-night: #f5ede4;
-  --on-night-2: #d9cbc0;
+  /* primary band (hero, shop tops, footer) */
+  --color-primary: #4a1020;
+  --color-primary-hi: #7a1f36;
+  --color-primary-lo: #240610;
+  --color-on-primary: #f8ece6;
+  --color-on-primary-muted: #e6d3c6;
+  --color-on-primary-subtle: #c9adab;
+  --color-on-primary-fade: #f1dcc0;
 
-  /* gold */
-  --gold: #c9a45c;
-  --gold-2: #e8cf95;
-  --gold-ink: #85662a;
+  /* blend: the dark that pictures fade into and that sits behind them */
+  --color-blend: #151012;
 
-  /* app band */
-  --green-hi: #1f5a44;
-  --green: #123a2c;
-  --green-lo: #0b2219;
-  --on-green-2: #cfe0d4;
+  /* accent */
+  --color-accent: #c9a45c;
+  --color-accent-hi: #e8cf95;
+  --color-accent-text: #8a6a2c;
+
+  /* secondary band (the app) */
+  --color-secondary: #123a2c;
+  --color-secondary-hi: #1f5a44;
+  --color-secondary-lo: #0b2219;
+  --color-secondary-glow: #408c6c;
+  --color-on-secondary: #eaf1ea;
+  --color-on-secondary-muted: #cfe0d4;
+  --color-on-secondary-fade: #d8e8dc;
 
   /* category tiles */
-  --tile-planners: radial-gradient(120% 90% at 100% 0%, #4a3a40, transparent 60%), linear-gradient(160deg, #2a2125, #120d0f);
-  --tile-stickers: radial-gradient(120% 90% at 100% 0%, #b0703e, transparent 60%), linear-gradient(160deg, #7a3d22, #3a170b);
-  --tile-sheets: radial-gradient(120% 90% at 100% 0%, #3d7a62, transparent 60%), linear-gradient(160deg, #1f4a3a, #0b2219);
-  --tile-apps: radial-gradient(120% 90% at 100% 0%, #c9a45c, transparent 60%), linear-gradient(160deg, #6b4a1c, #2a1a06);
+  --gradient-tile-1: radial-gradient(120% 90% at 100% 0%, var(--color-primary-hi), transparent 60%), linear-gradient(160deg, var(--color-primary), var(--color-primary-lo));
+  --gradient-tile-2: radial-gradient(120% 90% at 100% 0%, #b0703e, transparent 60%), linear-gradient(160deg, #7a3d22, #3a170b);
+  --gradient-tile-3: radial-gradient(120% 90% at 100% 0%, #3d7a62, transparent 60%), linear-gradient(160deg, var(--color-secondary-hi), var(--color-secondary-lo));
+  --gradient-tile-4: radial-gradient(120% 90% at 100% 0%, var(--color-accent), transparent 60%), linear-gradient(160deg, #6b4a1c, #2a1a06);
 
   /* texture */
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --trellis: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e8cf95' stroke-width='.8'%3E%3Cpath d='M0 28L28 0L56 28L28 56Z'/%3E%3C/g%3E%3Cg fill='%23e8cf95'%3E%3Ccircle cx='28' cy='0' r='1.4'/%3E%3Ccircle cx='0' cy='28' r='1.4'/%3E%3Ccircle cx='56' cy='28' r='1.4'/%3E%3Ccircle cx='28' cy='56' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  --texture-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --texture-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23e8cf95' stroke-width='.8'%3E%3Cpath d='M0 28L28 0L56 28L28 56Z'/%3E%3C/g%3E%3Cg fill='%23e8cf95'%3E%3Ccircle cx='28' cy='0' r='1.4'/%3E%3Ccircle cx='0' cy='28' r='1.4'/%3E%3Ccircle cx='56' cy='28' r='1.4'/%3E%3Ccircle cx='28' cy='56' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
 
-  /* type */
-  --display: var(--font-display), Georgia, serif;
-  --sans: var(--font-body), system-ui, sans-serif;
+  /* type (the -face variables come from the font loader in astro.config.mjs) */
+  --font-heading: var(--font-heading-face), Georgia, serif;
+  --font-body: var(--font-body-face), system-ui, sans-serif;
   --text-sm: 14px;
   --text-md: 17px;
   --text-lg: 19px;
-  --h1: clamp(40px, 6.4vw, 92px);
-  --h2: clamp(32px, 4.4vw, 56px);
-  --h3: 21px;
+  --text-h1: clamp(40px, 6.4vw, 92px);
+  --text-h2: clamp(32px, 4.4vw, 56px);
+  --text-h3: 21px;
 
   /* space */
-  --gut: clamp(20px, 5vw, 72px);
-  --max: 1240px;
-  --section: clamp(72px, 9vw, 128px);
+  --space-gutter: clamp(20px, 5vw, 72px);
+  --space-section: clamp(72px, 9vw, 128px);
+  --width-content: 1240px;
   --radius: 12px;
   --radius-lg: 18px;
 
-  /* depth */
-  --shadow: 0 1px 2px rgb(21 16 18 / 0.12), 0 14px 28px -10px rgb(21 16 18 / 0.35), 0 40px 70px -30px rgb(21 16 18 / 0.45);
-  --shadow-lift: 0 1px 2px rgb(21 16 18 / 0.12), 0 24px 40px -12px rgb(21 16 18 / 0.4), 0 60px 90px -40px rgb(21 16 18 / 0.5);
+  /* depth (all shadows are the blend shade) */
+  --shadow: 0 1px 2px color-mix(in srgb, var(--color-blend) 12%, transparent),
+    0 14px 28px -10px color-mix(in srgb, var(--color-blend) 35%, transparent),
+    0 40px 70px -30px color-mix(in srgb, var(--color-blend) 45%, transparent);
+  --shadow-lift: 0 1px 2px color-mix(in srgb, var(--color-blend) 12%, transparent),
+    0 24px 40px -12px color-mix(in srgb, var(--color-blend) 40%, transparent),
+    0 60px 90px -40px color-mix(in srgb, var(--color-blend) 50%, transparent);
+  --shadow-picture: 0 30px 80px -20px color-mix(in srgb, var(--color-blend) 70%, transparent);
+  --shadow-rise: 0 -30px 90px -20px color-mix(in srgb, var(--color-blend) 60%, transparent);
 
   /* motion */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --press: 160ms;
-  --hover: 260ms;
+  --duration-press: 160ms;
+  --duration-hover: 260ms;
 }

@@ -8,7 +8,7 @@ interface Props {
   shots: { src: ImageMetadata; alt: string }[];
   glow?: string;
 }
-const { shots, glow = "rgb(78 160 124 / 0.4)" } = Astro.props;
+const { shots, glow = "color-mix(in srgb, var(--color-secondary-glow) 45%, transparent)" } = Astro.props;
 ---
 
 <div class="screens" style={`--glow:${glow}`}>
@@ -44,7 +44,7 @@ const { shots, glow = "rgb(78 160 124 / 0.4)" } = Astro.props;
     width: min(46%, 250px);
     border-radius: 30px 30px 0 0;
     mask-image: linear-gradient(180deg, #000 60%, transparent 98%);
-    box-shadow: 0 -24px 70px -20px rgb(0 0 0 / 0.45);
+    box-shadow: var(--shadow-rise);
   }
   img + img {
     width: min(38%, 210px);

@@ -20,10 +20,10 @@ const filters = [{ href: "/shop/", label: shop.all, slug: undefined }, ...catego
 ---
 
 <Base title={title} description={lead}>
-  <section class="top night">
+  <section class="top band-primary">
     <Header />
     <div class="wrap intro">
-      <h1 class="gold-text">{h1}</h1>
+      <h1 class="accent-text">{h1}</h1>
       <p>{lead}</p>
     </div>
   </section>
@@ -42,17 +42,17 @@ const filters = [{ href: "/shop/", label: shop.all, slug: undefined }, ...catego
     padding-block: clamp(36px, 6vw, 80px) clamp(48px, 7vw, 96px);
   }
   h1 {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-weight: 400;
     font-size: clamp(38px, 5.4vw, 72px);
     line-height: 1.04;
   }
   .intro p {
     max-width: 50ch;
-    color: var(--on-night-2);
+    color: var(--color-on-primary-muted);
   }
   .body {
-    padding-block: 40px var(--section);
+    padding-block: 40px var(--space-section);
   }
   .filters {
     display: flex;
@@ -68,24 +68,24 @@ const filters = [{ href: "/shop/", label: shop.all, slug: undefined }, ...catego
     min-height: 44px;
     padding: 0 20px;
     border-radius: 999px;
-    box-shadow: inset 0 0 0 1px var(--line);
+    box-shadow: inset 0 0 0 1px var(--color-border);
     font-size: 15px;
-    color: var(--ink-2);
+    color: var(--color-text-muted);
     transition:
-      transform var(--press) var(--ease-out),
+      transform var(--duration-press) var(--ease-out),
       background-color 200ms ease;
   }
   .filters a:active {
     transform: scale(0.97);
   }
   .filters a[aria-current="page"] {
-    background: var(--night);
-    color: var(--gold-2);
+    background: var(--color-primary);
+    color: var(--color-accent-hi);
     box-shadow: none;
   }
   @media (hover: hover) and (pointer: fine) {
     .filters a:not([aria-current]):hover {
-      background: var(--ivory-2);
+      background: var(--color-bg-alt);
     }
   }
 </style>

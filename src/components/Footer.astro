@@ -10,7 +10,7 @@ const shops = [
 const year = new Date().getFullYear();
 ---
 
-<footer class="night">
+<footer class="band-primary">
   <div class="wrap">
     <a class="brand" href="/">{brand.name}</a>
     <nav aria-label={footer.shops}>
@@ -35,7 +35,7 @@ const year = new Date().getFullYear();
     padding-block: 56px 40px;
   }
   .brand {
-    font-family: var(--display);
+    font-family: var(--font-heading);
     font-size: 21px;
     letter-spacing: 0.16em;
     text-transform: uppercase;
@@ -44,23 +44,23 @@ const year = new Date().getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 12px 28px;
-    color: var(--on-night-2);
+    color: var(--color-on-primary-muted);
   }
   .fine {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
     padding-top: 20px;
-    border-top: 1px solid rgb(201 164 92 / 0.3);
+    border-top: 1px solid color-mix(in srgb, var(--color-accent) 30%, transparent);
     font-size: 13px;
-    color: #b3a5a8;
+    color: var(--color-on-primary-subtle);
   }
   a {
     transition: color 200ms ease;
   }
   @media (hover: hover) and (pointer: fine) {
     a:hover {
-      color: #fff;
+      color: var(--color-on-primary);
     }
   }
 </style>
