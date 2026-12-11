@@ -1,7 +1,8 @@
 ---
 // Site header. Sits on a dark band (`tone="band"`) or on paper. The phone menu is a
 // <details> drawer: no script needed.
-import { brand, nav } from "../copy/site";
+import BrandMark from "./BrandMark.astro";
+import { nav } from "../copy/site";
 import Icon from "./Icon.astro";
 
 interface Props {
@@ -12,7 +13,7 @@ const here = Astro.url.pathname;
 ---
 
 <header class:list={["wrap", "bar", `on-${tone}`]}>
-  <a class="brand" href="/">{brand.name}</a>
+  <BrandMark tone={tone} />
   <nav class="links" aria-label="Main">
     {nav.links.map((l) => <a href={l.href} aria-current={here.startsWith(l.href) ? "page" : undefined}>{l.label}</a>)}
   </nav>
@@ -39,12 +40,6 @@ const here = Astro.url.pathname;
   .on-paper {
     color: var(--color-text);
     border-bottom: 1px solid var(--color-border);
-  }
-  .brand {
-    font-family: var(--font-heading);
-    font-size: 21px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
   }
   .links {
     display: none;

@@ -51,5 +51,8 @@ Commit straight to `main`. No `Co-Authored-By` or other Claude attribution lines
 - Sitemap: `@astrojs/sitemap` → `/sitemap-index.xml` (robots.txt points to it); URLs match each page's canonical.
 - Structured data (JSON-LD) from `src/lib/seo.ts`, passed to `Base` as `jsonLd`: Organization + WebSite (home),
   Product + BreadcrumbList (product pages, no price), MobileApplication (app page, free).
+- Logo: gold S (`src/assets/brand/logo-s.png`; `logo-s-ink.png` on paper) via `BrandMark.astro` in header + footer;
+  tab icon, Apple icon and search-engine logo (`public/favicon-48.png`, `apple-touch-icon.png`, `logo.png`) = the S on
+  its dark green square, cut from the studio's `rendering/assets/logo/logo-mark.png`.
 - Share pictures: `public/og.png` (home/default), `public/og-barakah-beads.png`, product cover per product page.
   Made from the site's own hero (no device frames); retake after a hero redesign.

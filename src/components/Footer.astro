@@ -1,4 +1,5 @@
 ---
+import BrandMark from "./BrandMark.astro";
 import { app, brand, footer } from "../copy/site";
 
 const shops = [
@@ -12,7 +13,7 @@ const year = new Date().getFullYear();
 
 <footer class="band-primary">
   <div class="wrap">
-    <a class="brand" href="/">{brand.name}</a>
+    <BrandMark />
     <nav aria-label={footer.shops}>
       {shops.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}
       <a href={`mailto:${brand.email}`}>{brand.email}</a>
@@ -33,12 +34,6 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 26px;
     padding-block: 56px 40px;
-  }
-  .brand {
-    font-family: var(--font-heading);
-    font-size: 21px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
   }
   nav {
     display: flex;

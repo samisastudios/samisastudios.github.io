@@ -17,7 +17,7 @@ const org = { "@type": "Organization", "@id": `${SITE}/#org`, name: brand.name, 
 
 export function homeLd() {
   return [
-    { "@context": "https://schema.org", ...org, email: brand.email, logo: abs("/favicon.svg"), sameAs: profiles },
+    { "@context": "https://schema.org", ...org, email: brand.email, logo: abs("/logo.png"), sameAs: profiles },
     { "@context": "https://schema.org", "@type": "WebSite", name: brand.name, url: `${SITE}/`, publisher: { "@id": org["@id"] } },
   ];
 }
