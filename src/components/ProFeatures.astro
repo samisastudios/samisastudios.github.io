@@ -4,7 +4,8 @@
 import { Image } from "astro:assets";
 import { app } from "../copy/site";
 import SectionHead from "./SectionHead.astro";
-import widgets from "../assets/barakah-beads/pro-widgets.webp";
+import widgetWide from "../assets/barakah-beads/widget-wide.webp";
+import widgetSquare from "../assets/barakah-beads/widget-square.webp";
 import arabesque from "../assets/barakah-beads/design-arabesque.webp";
 import eucalyptus from "../assets/barakah-beads/design-eucalyptus.webp";
 import roseLeaves from "../assets/barakah-beads/design-rose-leaves.webp";
@@ -22,12 +23,26 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
     <SectionHead title={pro.h2} lead={pro.body} />
 
     <div class="widget">
-      <Image src={widgets} alt={pro.widget.alt} widths={[360, 540, 720]} sizes="(min-width: 860px) 360px, 80vw" loading="lazy" />
-      <div class="text">
-        <span class="rule" aria-hidden="true"></span>
-        <h3>{pro.widget.h3}</h3>
-        <p>{pro.widget.body}</p>
-      </div>
+      <Image
+        class="square"
+        src={widgetSquare}
+        alt={pro.widget.squareAlt}
+        widths={[240, 360, 560]}
+        sizes="(min-width: 860px) 280px, 42vw"
+        loading="lazy"
+      />
+      <span class="rule" aria-hidden="true"></span>
+      <h3>{pro.widget.h3}</h3>
+      <p>{pro.widget.body[0]}</p>
+      <Image
+        class="wide"
+        src={widgetWide}
+        alt={pro.widget.wideAlt}
+        widths={[320, 480, 720]}
+        sizes="(min-width: 860px) 400px, 56vw"
+        loading="lazy"
+      />
+      {pro.widget.body.slice(1).map((b) => <p>{b}</p>)}
     </div>
 
     <div class="designs">
@@ -98,14 +113,38 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
     max-width: 44ch;
     color: var(--color-on-primary-muted);
   }
+  /* the two widgets float so the text wraps around them */
   .widget {
-    display: grid;
-    gap: 32px;
-    justify-items: center;
+    display: flow-root;
+    max-width: 900px;
+    margin-inline: auto;
+    color: var(--color-on-primary-muted);
   }
-  .widget img {
-    width: min(100%, 360px);
+  .widget .rule {
+    display: flow-root;
+    margin-bottom: 12px;
+  }
+  .widget h3 {
+    margin-bottom: 12px;
+  }
+  .widget p {
+    margin-bottom: 16px;
+  }
+  .widget :global(img) {
     filter: drop-shadow(var(--shadow-picture));
+  }
+  .widget :global(.square) {
+    float: left;
+    width: 42%;
+    margin: 4px 20px 12px 0;
+    shape-outside: inset(0 round 12%);
+  }
+  .widget :global(.wide) {
+    float: right;
+    clear: left;
+    width: 56%;
+    margin: 8px 0 12px 20px;
+    shape-outside: inset(0 round 18%);
   }
   .designs {
     display: grid;
@@ -157,8 +196,15 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
   }
   @media (min-width: 860px) {
     .widget {
-      grid-template-columns: 360px 1fr;
-      gap: 72px;
+      font-size: var(--text-lg);
+    }
+    .widget :global(.square) {
+      width: 250px;
+      margin: 4px 48px 0 0;
+    }
+    .widget :global(.wide) {
+      width: 380px;
+      margin: 0 0 12px 48px;
     }
     .strip {
       justify-content: space-between;
