@@ -124,6 +124,35 @@ export const app = {
         body: "History opens up beyond the week: see each month and each year, with totals for each dhikr.",
       },
     },
+    widget: {
+      kicker: "Home screen widget · Pro",
+      h2: "Make the widget yours",
+      lead: "Add it once, then give it the look you like. One style for every widget you place.",
+      cards: {
+        closed: {
+          h3: "Count with the app closed",
+          body: "Tap + and the count is saved straight away, even with the app closed or battery saver on.",
+        },
+        sizes: {
+          h3: "Any size",
+          body: "A slim strip, a narrow column, a wide bar or a large square. Resize it and it picks the layout that fits.",
+          shapes: ["Strip", "Narrow", "Wide", "Large"],
+        },
+        colors: {
+          h3: "Your colors",
+          body: "Match the app's design, pick one of five themes, or follow your wallpaper's colors and dark mode (Android 12 and later).",
+          wallpaper: "Wallpaper",
+        },
+        clear: {
+          h3: "See-through or a photo",
+          body: "Slide the background from solid to clear: at 0% only the count and + show over your wallpaper. Or use a photo from your gallery, gently darkened so the count stays easy to read.",
+          solid: "Solid",
+          see: "Clear",
+        },
+      },
+      setup:
+        "To style it: long-press the widget and tap the pencil (Android 12 and later), or open Settings, then Home screen widget.",
+    },
     privacy: {
       h2: "Private by design",
       body: "No account and no sign-in. No ads and no tracking. Everything you count stays on your phone.",

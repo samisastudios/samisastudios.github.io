@@ -1,0 +1,293 @@
+---
+// The widget's settings on the app page: four cards, each with a small drawing of the setting
+// (CSS only, no device pictures). Facts match the app's Widget screen.
+import { app } from "../copy/site";
+import { wallpaperTones, widgetThemes } from "../data/app-widget";
+import SectionHead from "./SectionHead.astro";
+
+const w = app.page.widget;
+const k = w.cards;
+---
+
+<section class="widgets" aria-labelledby="widget-h">
+  <span class="kicker">{w.kicker}</span>
+  <SectionHead title={w.h2} lead={w.lead} />
+
+  <div class="cards">
+    <article>
+      <div class="art" aria-hidden="true">
+        <span class="mini">
+          <span class="count">68</span>
+          <span class="plus">+</span>
+          <span class="bar"><i></i></span>
+        </span>
+      </div>
+      <h3>{k.closed.h3}</h3>
+      <p>{k.closed.body}</p>
+    </article>
+
+    <article>
+      <div class="art shapes" aria-hidden="true">
+        {k.sizes.shapes.map((s) => <span class:list={["shape", s.toLowerCase()]}><small>{s}</small></span>)}
+      </div>
+      <h3>{k.sizes.h3}</h3>
+      <p>{k.sizes.body}</p>
+    </article>
+
+    <article>
+      <div class="art swatches" aria-hidden="true">
+        {
+          widgetThemes.map((t) => (
+            <span class="swatch">
+              <span class="chip" style={`--card:${t.card};--dot:${t.dot}`}>
+                <i />
+              </span>
+              <small>{t.name}</small>
+            </span>
+          ))
+        }
+        <span class="swatch">
+          <span class="chip tonal">{wallpaperTones.map((c) => <i style={`background:${c}`} />)}</span>
+          <small>{k.colors.wallpaper}</small>
+        </span>
+      </div>
+      <h3>{k.colors.h3}</h3>
+      <p>{k.colors.body}</p>
+    </article>
+
+    <article>
+      <div class="art slider" aria-hidden="true">
+        <span class="track"><span class="fill"></span><span class="thumb"></span></span>
+        <span class="ends"><small>{k.clear.see}</small><small>{k.clear.solid}</small></span>
+      </div>
+      <h3>{k.clear.h3}</h3>
+      <p>{k.clear.body}</p>
+    </article>
+  </div>
+
+  <p class="setup">{w.setup}</p>
+</section>
+
+<style>
+  .widgets {
+    display: grid;
+    justify-items: center;
+  }
+  .kicker {
+    margin-bottom: 14px;
+    color: var(--color-accent-text);
+  }
+  .cards {
+    display: grid;
+    gap: 20px;
+    width: 100%;
+  }
+  article {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    padding: 16px 16px 26px;
+    border-radius: var(--radius-lg);
+    background: var(--color-bg-alt);
+  }
+  h3 {
+    margin-top: 10px;
+    padding-inline: 8px;
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+  article p {
+    padding-inline: 8px;
+    color: var(--color-text-muted);
+  }
+
+  /* the drawing area: a little home screen */
+  .art {
+    display: grid;
+    place-items: center;
+    height: 170px;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background:
+      radial-gradient(80% 90% at 50% 0%, var(--color-primary-hi), transparent 70%),
+      linear-gradient(180deg, var(--color-primary), var(--color-blend));
+    color: var(--color-on-primary);
+  }
+  .art small {
+    font-size: 12px;
+    color: var(--color-on-primary-muted);
+  }
+
+  /* 1: a widget with + */
+  .mini {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 18px;
+    width: 180px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--color-primary-hi), var(--color-primary-lo));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 35%, transparent),
+      var(--shadow-picture);
+  }
+  .count {
+    font-size: 34px;
+    line-height: 1;
+  }
+  .plus {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    color: var(--color-primary-lo);
+    font-size: 26px;
+    line-height: 1;
+  }
+  .bar {
+    grid-column: 1 / -1;
+    height: 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--color-on-primary) 18%, transparent);
+  }
+  .bar i {
+    display: block;
+    width: 64%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+
+  /* 2: the four layouts as outlines */
+  .shapes {
+    grid-template-columns: repeat(4, auto);
+    align-items: end;
+    justify-content: center;
+    gap: 14px;
+    padding-bottom: 22px;
+  }
+  .shape {
+    position: relative;
+    border-radius: 10px;
+    background: color-mix(in srgb, var(--color-on-primary) 8%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent) 60%, transparent);
+  }
+  .shape small {
+    position: absolute;
+    left: 50%;
+    bottom: -20px;
+    translate: -50% 0;
+    white-space: nowrap;
+  }
+  .strip {
+    width: 64px;
+    height: 24px;
+  }
+  .narrow {
+    width: 32px;
+    height: 72px;
+  }
+  .wide {
+    width: 84px;
+    height: 44px;
+  }
+  .large {
+    width: 72px;
+    height: 72px;
+  }
+
+  /* 3: colour swatches, as the app draws them */
+  .swatches {
+    grid-template-columns: repeat(3, auto);
+    justify-content: center;
+    gap: 10px 18px;
+    padding-block: 14px;
+  }
+  .swatch {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+  }
+  .chip {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 54px;
+    height: 30px;
+    padding-right: 7px;
+    border-radius: 9px;
+    background: var(--card);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--dot) 45%, transparent);
+  }
+  .chip i {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--dot);
+  }
+  .chip.tonal {
+    overflow: hidden;
+    padding: 0;
+  }
+  .chip.tonal i {
+    flex: 1;
+    width: auto;
+    height: 100%;
+    border-radius: 0;
+  }
+
+  /* 4: the background slider */
+  .slider {
+    align-content: center;
+    gap: 12px;
+  }
+  .track {
+    position: relative;
+    width: 200px;
+    height: 6px;
+    border-radius: 6px;
+    background: color-mix(in srgb, var(--color-on-primary) 20%, transparent);
+  }
+  .fill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 60%;
+    border-radius: inherit;
+    background: var(--color-accent);
+  }
+  .thumb {
+    position: absolute;
+    top: 50%;
+    left: 60%;
+    width: 20px;
+    height: 20px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: var(--color-accent-hi);
+    box-shadow: var(--shadow);
+  }
+  .ends {
+    display: flex;
+    justify-content: space-between;
+    width: 200px;
+  }
+
+  .setup {
+    max-width: 60ch;
+    margin-top: 32px;
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+  @media (min-width: 760px) {
+    .cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      max-width: 1000px;
+    }
+  }
+</style>
