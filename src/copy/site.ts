@@ -105,13 +105,14 @@ export const app = {
       note: "One payment through Google Play. No subscription.",
       widget: {
         h3: "Count from your home screen",
-        body: [
-          "Add the Barakah Beads widget to your home screen and tap + to count without opening the app. It shows your latest dhikr, your count and a bar that fills as you go.",
-          "Pick the size that fits your screen, from a slim strip to a large square, in your own colors or over a photo.",
-          "It reads the same counts that are kept on your phone, so nothing is sent anywhere.",
-        ],
-        wideAlt: "A wide Barakah Beads widget with a + button",
-        squareAlt: "A square Barakah Beads widget with a large count and a + button",
+        wide: {
+          body: "Tap + on the widget to count without opening the app.",
+          alt: "A wide Barakah Beads widget with a + button",
+        },
+        square: {
+          body: "Pick the size that fits, in your own colors or over a photo.",
+          alt: "A square Barakah Beads widget with a large count and a + button",
+        },
       },
       designs: {
         h3: "9 more designs, 14 in all",

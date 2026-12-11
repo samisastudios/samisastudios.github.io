@@ -23,26 +23,23 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
     <SectionHead title={pro.h2} lead={pro.body} />
 
     <div class="widget">
-      <Image
-        class="square"
-        src={widgetSquare}
-        alt={pro.widget.squareAlt}
-        widths={[240, 360, 560]}
-        sizes="(min-width: 860px) 280px, 42vw"
-        loading="lazy"
-      />
-      <span class="rule" aria-hidden="true"></span>
-      <h3>{pro.widget.h3}</h3>
-      <p>{pro.widget.body[0]}</p>
-      <Image
-        class="wide"
-        src={widgetWide}
-        alt={pro.widget.wideAlt}
-        widths={[320, 480, 720]}
-        sizes="(min-width: 860px) 400px, 56vw"
-        loading="lazy"
-      />
-      {pro.widget.body.slice(1).map((b) => <p>{b}</p>)}
+      <div class="text">
+        <span class="rule" aria-hidden="true"></span>
+        <h3>{pro.widget.h3}</h3>
+      </div>
+      <div class="pair">
+        {
+          [
+            { src: widgetWide, ...pro.widget.wide, sizes: "(min-width: 860px) 440px, 90vw" },
+            { src: widgetSquare, ...pro.widget.square, sizes: "(min-width: 860px) 260px, 60vw" },
+          ].map((w) => (
+            <figure>
+              <Image src={w.src} alt={w.alt} widths={[280, 440, 720]} sizes={w.sizes} loading="lazy" />
+              <figcaption>{w.body}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
     </div>
 
     <div class="designs">
@@ -113,38 +110,34 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
     max-width: 44ch;
     color: var(--color-on-primary-muted);
   }
-  /* the two widgets float so the text wraps around them */
   .widget {
-    display: flow-root;
-    max-width: 900px;
-    margin-inline: auto;
-    color: var(--color-on-primary-muted);
+    display: grid;
+    gap: 28px;
   }
-  .widget .rule {
-    display: flow-root;
-    margin-bottom: 12px;
+  .pair {
+    display: grid;
+    gap: 40px;
+    align-items: end;
   }
-  .widget h3 {
-    margin-bottom: 12px;
+  figure {
+    display: grid;
+    gap: 16px;
+    justify-items: center;
+    margin: 0;
   }
-  .widget p {
-    margin-bottom: 16px;
-  }
-  .widget :global(img) {
+  figure :global(img) {
     filter: drop-shadow(var(--shadow-picture));
   }
-  .widget :global(.square) {
-    float: left;
-    width: 42%;
-    margin: 4px 20px 12px 0;
-    shape-outside: inset(0 round 12%);
+  figure:first-child :global(img) {
+    width: min(100%, 440px);
   }
-  .widget :global(.wide) {
-    float: right;
-    clear: left;
-    width: 56%;
-    margin: 8px 0 12px 20px;
-    shape-outside: inset(0 round 18%);
+  figure:last-child :global(img) {
+    width: min(60%, 260px);
+  }
+  figcaption {
+    max-width: 32ch;
+    text-align: center;
+    color: var(--color-on-primary-muted);
   }
   .designs {
     display: grid;
@@ -195,16 +188,9 @@ const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! })
     text-align: center;
   }
   @media (min-width: 860px) {
-    .widget {
-      font-size: var(--text-lg);
-    }
-    .widget :global(.square) {
-      width: 250px;
-      margin: 4px 48px 0 0;
-    }
-    .widget :global(.wide) {
-      width: 380px;
-      margin: 0 0 12px 48px;
+    .pair {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 56px;
     }
     .strip {
       justify-content: space-between;
