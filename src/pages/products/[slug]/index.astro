@@ -10,6 +10,7 @@ import { brand, product as copy, shop, stores } from "../../../copy/site";
 import { categoryOf, itemLabel } from "../../../data/categories";
 import { allProducts } from "../../../lib/products";
 import { buyLinks } from "../../../lib/stores";
+import { breadcrumbLd, productLd } from "../../../lib/seo";
 
 export const getStaticPaths = (async () => {
   const products = await allProducts();
@@ -27,7 +28,21 @@ const lead = d.free ? copy.getFree : copy.buy;
 const buy = buyLinks(product);
 ---
 
-<Base title={`${d.title} · ${brand.name}`} description={d.summary} image={og.src}>
+<Base
+  title={`${d.title} · ${itemLabel[d.type]} · ${brand.name}`}
+  description={d.summary}
+  image={og.src}
+  imageAlt={d.title}
+  ogType="product"
+  jsonLd={[
+    productLd(product, og.src, itemLabel[d.type]),
+    breadcrumbLd([
+      { name: shop.title, path: "/shop/" },
+      { name: category.label, path: `/shop/${category.slug}/` },
+      { name: d.title, path: `/products/${product.id}/` },
+    ]),
+  ]}
+>
   <section class="top band-primary">
     <Header />
     <div id="main" class="wrap layout">

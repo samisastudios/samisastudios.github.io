@@ -8,6 +8,7 @@ import AppScreens from "../../components/AppScreens.astro";
 import ProFeatures from "../../components/ProFeatures.astro";
 import WidgetSection from "../../components/WidgetSection.astro";
 import { app } from "../../copy/site";
+import { appLd } from "../../lib/seo";
 import icon from "../../assets/barakah-beads/icon.png";
 import garnet from "../../assets/barakah-beads/counter-garnet.webp";
 import goal from "../../assets/barakah-beads/counter-goal.webp";
@@ -23,7 +24,13 @@ const gallery = [
 ];
 ---
 
-<Base title={p.title} description={p.description}>
+<Base
+  title={p.title}
+  description={p.description}
+  image="/og-barakah-beads.png"
+  imageAlt={app.name}
+  jsonLd={appLd(p.description, "/og-barakah-beads.png")}
+>
   <section class="hero band-secondary">
     <Header />
     <div id="main" class="wrap layout">

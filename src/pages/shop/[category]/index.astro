@@ -17,7 +17,7 @@ const { category, products } = Astro.props;
 ---
 
 <ShopPage
-  title={`${category.label} · ${brand.name}`}
+  title={`${category.title} · ${brand.name}`}
   h1={category.label}
   lead={category.blurb}
   products={products}

@@ -10,13 +10,14 @@ import AppBand from "../components/AppBand.astro";
 import { home, brand } from "../copy/site";
 import { heroLead, heroRow, homeFeatured } from "../data/featured";
 import { allProducts, pick } from "../lib/products";
+import { homeLd } from "../lib/seo";
 
 const products = await allProducts();
 const row = pick(products, heroRow);
 const featured = pick(products, homeFeatured);
 ---
 
-<Base title={home.title}>
+<Base title={home.title} jsonLd={homeLd()}>
   <section class="hero band-primary">
     <Header />
     <div id="main" class="wrap intro">

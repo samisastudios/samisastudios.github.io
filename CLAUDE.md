@@ -45,3 +45,11 @@ npm run preview
 ## Git
 
 Commit straight to `main`. No `Co-Authored-By` or other Claude attribution lines.
+
+## SEO
+
+- Sitemap: `@astrojs/sitemap` → `/sitemap-index.xml` (robots.txt points to it); URLs match each page's canonical.
+- Structured data (JSON-LD) from `src/lib/seo.ts`, passed to `Base` as `jsonLd`: Organization + WebSite (home),
+  Product + BreadcrumbList (product pages, no price), MobileApplication (app page, free).
+- Share pictures: `public/og.png` (home/default), `public/og-barakah-beads.png`, product cover per product page.
+  Made from the site's own hero (no device frames); retake after a hero redesign.
