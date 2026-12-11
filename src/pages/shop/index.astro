@@ -1,0 +1,9 @@
+---
+import ShopPage from "../../components/ShopPage.astro";
+import { allProducts } from "../../lib/products";
+import { brand, shop } from "../../copy/site";
+
+const products = await allProducts();
+---
+
+<ShopPage title={`${shop.title} · ${brand.name}`} h1={shop.h2} lead={shop.lead} products={products} />

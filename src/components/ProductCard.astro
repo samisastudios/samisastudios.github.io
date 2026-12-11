@@ -1,0 +1,100 @@
+---
+// A product in a grid: the cover edge to edge, its kind and size, title and summary.
+import { Image } from "astro:assets";
+import { itemLabel } from "../data/categories";
+import { shop } from "../copy/site";
+import type { Product } from "../lib/products";
+
+interface Props {
+  product: Product;
+  eager?: boolean;
+}
+const { product, eager = false } = Astro.props;
+const d = product.data;
+const size = d.format.split("·")[0]?.trim();
+---
+
+<a class="card" href={`/products/${product.id}/`}>
+  <div class="pic">
+    <Image
+      src={d.image}
+      alt=""
+      widths={[280, 420, 640]}
+      sizes="(min-width: 960px) 280px, 46vw"
+      loading={eager ? "eager" : "lazy"}
+    />
+    {d.free && <span class="free">{shop.free}</span>}
+  </div>
+  <small>{itemLabel[d.type]}{size ? ` · ${size}` : ""}</small>
+  <h3>{d.title}</h3>
+  <p>{d.summary}</p>
+</a>
+
+<style>
+  .card {
+    display: grid;
+    align-content: start;
+    gap: 4px;
+  }
+  .pic {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    overflow: hidden;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    transition:
+      transform 320ms var(--ease-out),
+      box-shadow 320ms var(--ease-out);
+  }
+  .pic img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left center;
+    transition: transform 600ms var(--ease-out);
+  }
+  .free {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: var(--night);
+    color: var(--gold-2);
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+  small {
+    margin-top: 14px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold-ink);
+  }
+  h3 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--h3);
+    line-height: 1.2;
+  }
+  p {
+    font-size: 15px;
+    color: var(--ink-2);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card:active .pic {
+    transform: scale(0.98);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .pic {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lift);
+    }
+    .card:hover .pic img {
+      transform: scale(1.03);
+    }
+  }
+</style>

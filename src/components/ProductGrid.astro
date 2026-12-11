@@ -1,0 +1,28 @@
+---
+import type { Product } from "../lib/products";
+import ProductCard from "./ProductCard.astro";
+
+interface Props {
+  products: Product[];
+  eagerFirst?: number;
+}
+const { products, eagerFirst = 0 } = Astro.props;
+---
+
+<div class="grid">
+  {products.map((p, i) => <ProductCard product={p} eager={i < eagerFirst} />)}
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 16px;
+  }
+  @media (min-width: 960px) {
+    .grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 44px 24px;
+    }
+  }
+</style>

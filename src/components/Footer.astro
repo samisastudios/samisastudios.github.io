@@ -1,0 +1,66 @@
+---
+import { app, brand, footer } from "../copy/site";
+
+const shops = [
+  { label: "Gumroad", href: "https://samisastudios.gumroad.com/" },
+  { label: "Payhip", href: "https://payhip.com/samisastudios" },
+  { label: "MintLink", href: "https://mintlink.in/c/samisastudios" },
+  { label: "Google Play", href: app.playUrl },
+];
+const year = new Date().getFullYear();
+---
+
+<footer class="night">
+  <div class="wrap">
+    <a class="brand" href="/">{brand.name}</a>
+    <nav aria-label={footer.shops}>
+      {shops.map((s) => <a href={s.href} rel="noopener">{s.label}</a>)}
+      <a href={`mailto:${brand.email}`}>{brand.email}</a>
+    </nav>
+    <div class="fine">
+      <span>© {year} {footer.rights}</span>
+      <a href="/barakah-beads/privacy-policy.html">{footer.privacyApp}</a>
+      <a href="/privacy/">{footer.privacyStats}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  footer {
+    font-size: 15px;
+  }
+  .wrap {
+    display: grid;
+    gap: 26px;
+    padding-block: 56px 40px;
+  }
+  .brand {
+    font-family: var(--display);
+    font-size: 21px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+    color: var(--on-night-2);
+  }
+  .fine {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(201 164 92 / 0.3);
+    font-size: 13px;
+    color: #b3a5a8;
+  }
+  a {
+    transition: color 200ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: #fff;
+    }
+  }
+</style>

@@ -1,0 +1,105 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Button from "../components/Button.astro";
+import CoverRow from "../components/CoverRow.astro";
+import SectionHead from "../components/SectionHead.astro";
+import CategoryTiles from "../components/CategoryTiles.astro";
+import ProductGrid from "../components/ProductGrid.astro";
+import AppBand from "../components/AppBand.astro";
+import { home, brand } from "../copy/site";
+import { heroLead, heroRow, homeFeatured } from "../data/featured";
+import { allProducts, pick } from "../lib/products";
+
+const products = await allProducts();
+const row = pick(products, heroRow);
+const featured = pick(products, homeFeatured);
+---
+
+<Base title={home.title}>
+  <section class="hero night">
+    <Header />
+    <div id="main" class="wrap intro">
+      <span class="kicker">{home.kicker}</span>
+      <h1 class="gold-text">{home.h1}</h1>
+      <p>{home.lead}</p>
+      <div class="cta">
+        <Button href="/shop/">{home.primary}</Button>
+        <Button href="/barakah-beads/" variant="ghost">{home.secondary}</Button>
+      </div>
+    </div>
+    <CoverRow products={row} lead={heroLead} label={home.heroLabel} />
+  </section>
+
+  <main>
+    <section class="wrap sec">
+      <SectionHead title={home.collection.h2} lead={home.collection.lead} />
+      <CategoryTiles products={products} />
+    </section>
+
+    <section class="wrap sec">
+      <SectionHead title={home.featured.h2} />
+      <ProductGrid products={featured} />
+      <div class="all"><Button href="/shop/" variant="line">{home.featured.all}</Button></div>
+    </section>
+
+    <AppBand />
+
+    <section class="wrap sec about">
+      <SectionHead title={home.about.h2} lead={home.about.body}>
+        <a class="mail" href={`mailto:${brand.email}`}>{brand.email}</a>
+      </SectionHead>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero {
+    overflow: hidden;
+  }
+  .intro {
+    display: grid;
+    justify-items: center;
+    gap: 22px;
+    padding-top: clamp(40px, 7vw, 96px);
+    text-align: center;
+  }
+  h1 {
+    max-width: 14ch;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--h1);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .intro p {
+    max-width: 52ch;
+    color: var(--on-night-2);
+    font-size: var(--text-lg);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 6px;
+  }
+  .sec {
+    padding-top: var(--section);
+  }
+  .all {
+    display: flex;
+    justify-content: center;
+    margin-top: 48px;
+  }
+  .about {
+    padding-bottom: var(--section);
+  }
+  .mail {
+    color: var(--gold-ink);
+    font-size: var(--text-lg);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+</style>

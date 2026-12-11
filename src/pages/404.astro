@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Button from "../components/Button.astro";
+import { brand, notFound, shop } from "../copy/site";
+---
+
+<Base title={`${notFound.title} · ${brand.name}`}>
+  <section class="night">
+    <Header />
+    <main id="main" class="wrap box">
+      <h1 class="gold-text">{notFound.h1}</h1>
+      <p>{notFound.body}</p>
+      <div class="cta">
+        <Button href="/">{notFound.home}</Button>
+        <Button href="/shop/" variant="ghost">{shop.title}</Button>
+      </div>
+    </main>
+  </section>
+</Base>
+
+<style>
+  .box {
+    display: grid;
+    justify-items: center;
+    gap: 18px;
+    padding-block: clamp(80px, 14vw, 180px);
+    text-align: center;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--h2);
+  }
+  p {
+    color: var(--on-night-2);
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+</style>

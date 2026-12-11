@@ -1,0 +1,25 @@
+---
+import type { GetStaticPaths } from "astro";
+import ShopPage from "../../../components/ShopPage.astro";
+import { brand } from "../../../copy/site";
+import { categories } from "../../../data/categories";
+import { allProducts, inCategory } from "../../../lib/products";
+
+export const getStaticPaths = (async () => {
+  const products = await allProducts();
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category, products: inCategory(products, category) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { category, products } = Astro.props;
+---
+
+<ShopPage
+  title={`${category.label} · ${brand.name}`}
+  h1={category.label}
+  lead={category.blurb}
+  products={products}
+  active={category.slug}
+/>

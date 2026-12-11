@@ -1,0 +1,97 @@
+---
+// One gradient tile per shop category, plus the app.
+import { categories } from "../data/categories";
+import { app } from "../copy/site";
+import type { Product } from "../lib/products";
+import Icon from "./Icon.astro";
+
+interface Props {
+  products: Product[];
+}
+const { products } = Astro.props;
+const tiles = [
+  ...categories.map((c) => ({
+    href: `/shop/${c.slug}/`,
+    label: c.label,
+    sub: c.count(products.filter((p) => p.data.type === c.type).length),
+    icon: c.icon,
+    bg: c.tile,
+  })),
+  { href: "/barakah-beads/", label: "Apps", sub: `${app.name}, free`, icon: "beads" as const, bg: "var(--tile-apps)" },
+];
+---
+
+<div class="tiles">
+  {
+    tiles.map((t) => (
+      <a class="tile" href={t.href} style={`--bg:${t.bg}`}>
+        <Icon name={t.icon} class="i" />
+        <b>{t.label}</b>
+        <span>{t.sub}</span>
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .tiles {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .tile {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-content: end;
+    gap: 6px;
+    min-height: 180px;
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: var(--radius-lg);
+    background: var(--bg);
+    color: var(--ivory);
+    transition: transform var(--hover) var(--ease-out);
+  }
+  .tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--grain);
+    opacity: 0.07;
+    mix-blend-mode: overlay;
+  }
+  .tile:active {
+    transform: scale(0.98);
+  }
+  .tile :global(.i) {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    width: 30px;
+    height: 30px;
+    color: var(--gold-2);
+  }
+  b {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(22px, 2.4vw, 28px);
+    line-height: 1.1;
+  }
+  span {
+    font-size: var(--text-sm);
+    color: rgb(248 242 233 / 0.82);
+  }
+  @media (min-width: 860px) {
+    .tiles {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tile:hover {
+      transform: translateY(-4px);
+    }
+  }
+</style>

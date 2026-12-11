@@ -1,0 +1,188 @@
+---
+import type { GetStaticPaths } from "astro";
+import { Image, getImage } from "astro:assets";
+import Base from "../../../layouts/Base.astro";
+import Header from "../../../components/Header.astro";
+import Button from "../../../components/Button.astro";
+import SectionHead from "../../../components/SectionHead.astro";
+import ProductGrid from "../../../components/ProductGrid.astro";
+import { brand, product as copy, shop, stores } from "../../../copy/site";
+import { categoryOf, itemLabel } from "../../../data/categories";
+import { allProducts } from "../../../lib/products";
+
+export const getStaticPaths = (async () => {
+  const products = await allProducts();
+  return products.map((p) => ({
+    params: { slug: p.id },
+    props: { product: p, related: products.filter((o) => o.data.type === p.data.type && o.id !== p.id).slice(0, 4) },
+  }));
+}) satisfies GetStaticPaths;
+
+const { product, related } = Astro.props;
+const d = product.data;
+const category = categoryOf(d.type);
+const og = await getImage({ src: d.image, width: 800, format: "jpeg" });
+const lead = d.free ? copy.getFree : copy.buy;
+---
+
+<Base title={`${d.title} · ${brand.name}`} description={d.summary} image={og.src}>
+  <section class="top night">
+    <Header />
+    <div id="main" class="wrap layout">
+      <div class="pic">
+        <Image
+          src={d.image}
+          alt={d.title}
+          widths={[360, 540, 800]}
+          sizes="(min-width: 960px) 440px, 80vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+      <div class="info">
+        <a class="crumb" href={`/shop/${category.slug}/`}>{category.label}</a>
+        <h1 class="gold-text">{d.title}</h1>
+        <p class="sub">{d.subtitle}</p>
+        <p class="meta">
+          {itemLabel[d.type]} · {d.format}
+          {d.free && <span class="free">{shop.free}</span>}
+        </p>
+        <p>{d.summary}</p>
+        <div class="buy">
+          {
+            d.stores.map((s, i) => (
+              <Button href={s.url} variant={i === 0 ? "gold" : "ghost"} external>
+                {`${lead} ${stores[s.platform] ?? s.platform}`}
+              </Button>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    {
+      d.points.length > 0 && (
+        <section class="wrap sec">
+          <SectionHead title={copy.what} />
+          <ul class="points">
+            {d.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+    {
+      related.length > 0 && (
+        <section class="wrap sec">
+          <SectionHead title={copy.more} />
+          <ProductGrid products={related} />
+        </section>
+      )
+    }
+    <div class="wrap back"><Button href="/shop/" variant="line">{copy.back}</Button></div>
+  </main>
+</Base>
+
+<style>
+  .layout {
+    display: grid;
+    gap: 40px;
+    padding-block: clamp(24px, 5vw, 72px) clamp(56px, 8vw, 112px);
+  }
+  .pic {
+    justify-self: center;
+    width: min(100%, 440px);
+  }
+  .pic img {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: 0 30px 80px -20px rgb(0 0 0 / 0.6);
+  }
+  .info {
+    display: grid;
+    align-content: center;
+    gap: 16px;
+    color: var(--on-night-2);
+  }
+  .crumb {
+    justify-self: start;
+    color: var(--gold-2);
+    font-size: 13px;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(36px, 4.8vw, 64px);
+    line-height: 1.04;
+    text-wrap: balance;
+  }
+  .sub {
+    font-size: var(--text-lg);
+    color: var(--on-night);
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+  }
+  .free {
+    padding: 2px 12px;
+    border-radius: 999px;
+    background: var(--gold);
+    color: var(--night);
+  }
+  .buy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .sec {
+    padding-top: var(--section);
+  }
+  .points {
+    display: grid;
+    gap: 14px 40px;
+    max-width: 960px;
+    margin-inline: auto;
+  }
+  .points li {
+    list-style: none;
+    display: flex;
+    gap: 16px;
+    align-items: baseline;
+  }
+  .points li::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    translate: 0 -2px;
+    rotate: 45deg;
+    background: var(--gold);
+  }
+  .back {
+    display: flex;
+    justify-content: center;
+    padding-block: 64px var(--section);
+  }
+  @media (min-width: 760px) {
+    .points {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: 440px 1fr;
+      gap: 72px;
+    }
+  }
+</style>

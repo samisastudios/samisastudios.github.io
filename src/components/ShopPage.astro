@@ -1,0 +1,91 @@
+---
+// The shop: a dark title band, category filters as links, the grid.
+// Used by /shop/ (all) and /shop/<category>/.
+import Base from "../layouts/Base.astro";
+import Header from "./Header.astro";
+import ProductGrid from "./ProductGrid.astro";
+import { categories } from "../data/categories";
+import { shop } from "../copy/site";
+import type { Product } from "../lib/products";
+
+interface Props {
+  title: string;
+  h1: string;
+  lead: string;
+  products: Product[];
+  active?: string;
+}
+const { title, h1, lead, products, active } = Astro.props;
+const filters = [{ href: "/shop/", label: shop.all, slug: undefined }, ...categories.map((c) => ({ href: `/shop/${c.slug}/`, label: c.label, slug: c.slug }))];
+---
+
+<Base title={title} description={lead}>
+  <section class="top night">
+    <Header />
+    <div class="wrap intro">
+      <h1 class="gold-text">{h1}</h1>
+      <p>{lead}</p>
+    </div>
+  </section>
+  <main id="main" class="wrap body">
+    <nav class="filters" aria-label="Categories">
+      {filters.map((f) => <a href={f.href} aria-current={f.slug === active ? "page" : undefined}>{f.label}</a>)}
+    </nav>
+    <ProductGrid products={products} eagerFirst={4} />
+  </main>
+</Base>
+
+<style>
+  .intro {
+    display: grid;
+    gap: 14px;
+    padding-block: clamp(36px, 6vw, 80px) clamp(48px, 7vw, 96px);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(38px, 5.4vw, 72px);
+    line-height: 1.04;
+  }
+  .intro p {
+    max-width: 50ch;
+    color: var(--on-night-2);
+  }
+  .body {
+    padding-block: 40px var(--section);
+  }
+  .filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 40px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .filters a {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 20px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-size: 15px;
+    color: var(--ink-2);
+    transition:
+      transform var(--press) var(--ease-out),
+      background-color 200ms ease;
+  }
+  .filters a:active {
+    transform: scale(0.97);
+  }
+  .filters a[aria-current="page"] {
+    background: var(--night);
+    color: var(--gold-2);
+    box-shadow: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .filters a:not([aria-current]):hover {
+      background: var(--ivory-2);
+    }
+  }
+</style>

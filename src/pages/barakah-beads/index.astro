@@ -1,0 +1,242 @@
+---
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import Header from "../../components/Header.astro";
+import Button from "../../components/Button.astro";
+import SectionHead from "../../components/SectionHead.astro";
+import AppScreens from "../../components/AppScreens.astro";
+import { app } from "../../copy/site";
+import icon from "../../assets/barakah-beads/icon.png";
+import garnet from "../../assets/barakah-beads/counter-garnet.webp";
+import goal from "../../assets/barakah-beads/counter-goal.webp";
+import history from "../../assets/barakah-beads/history.webp";
+import home from "../../assets/barakah-beads/home.webp";
+import jade from "../../assets/barakah-beads/counter-jade.webp";
+
+const p = app.page;
+const gallery = [
+  { src: home, alt: "Home screen with your adhkar" },
+  { src: goal, alt: "Counter reaching its goal" },
+  { src: history, alt: "History with streaks" },
+];
+---
+
+<Base title={p.title} description={p.description}>
+  <section class="hero band">
+    <Header />
+    <div id="main" class="wrap layout">
+      <div class="copy">
+        <div class="name">
+          <Image src={icon} alt="" width={56} height={56} />
+          <span class="kicker">{app.name}</span>
+        </div>
+        <h1 class="gold-text">{p.h1}</h1>
+        <p class="lead">{p.lead}</p>
+        <div class="cta"><Button href={app.playUrl} external>{app.get}</Button></div>
+      </div>
+      <AppScreens
+        shots={[
+          { src: garnet, alt: "Counter with garnet beads" },
+          { src: jade, alt: "Counter with jade beads" },
+        ]}
+      />
+    </div>
+  </section>
+
+  <main>
+    <section class="wrap sec">
+      <div class="features">
+        {
+          p.features.map((f) => (
+            <article>
+              <span class="rule" aria-hidden="true" />
+              <h2>{f.h3}</h2>
+              <p>{f.body}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap sec" aria-labelledby="shots-h">
+      <h2 id="shots-h" class="sr-only">{p.shots}</h2>
+      <div class="gallery">
+        {
+          gallery.map((g) => (
+            <Image src={g.src} alt={g.alt} widths={[240, 360, 480]} sizes="(min-width: 960px) 260px, 60vw" loading="lazy" />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="wrap sec">
+      <div class="pro night">
+        <SectionHead title={p.pro.h2} lead={p.pro.body} />
+        <ul>{p.pro.points.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+
+    <section class="wrap sec last">
+      <SectionHead title={p.privacy.h2} lead={p.privacy.body}>
+        <a class="link" href="/barakah-beads/privacy-policy.html">{p.privacy.link}</a>
+        <div class="cta"><Button href={app.playUrl} external>{app.get}</Button></div>
+      </SectionHead>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .band {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    color: #eaf1ea;
+    background:
+      radial-gradient(50% 70% at 78% 80%, rgb(64 140 108 / 0.45), transparent 70%),
+      radial-gradient(90% 80% at 0% 0%, var(--green-hi), transparent 70%),
+      linear-gradient(180deg, var(--green), var(--green-lo));
+  }
+  .band::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--trellis);
+    opacity: 0.1;
+    mask-image: radial-gradient(90% 100% at 0% 0%, #000 25%, transparent 75%);
+  }
+  .layout {
+    display: grid;
+    gap: 48px;
+    padding-top: clamp(32px, 6vw, 80px);
+  }
+  .copy {
+    display: grid;
+    gap: 22px;
+    align-content: center;
+    padding-bottom: clamp(8px, 4vw, 96px);
+  }
+  .name {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .name img {
+    border-radius: 14px;
+  }
+  h1 {
+    max-width: 12ch;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: var(--h1);
+    line-height: 1.02;
+    background-image: linear-gradient(180deg, #fff 40%, #d8e8dc);
+  }
+  .lead {
+    max-width: 46ch;
+    color: var(--on-green-2);
+    font-size: var(--text-lg);
+  }
+  .sec {
+    padding-top: var(--section);
+  }
+  .features {
+    display: grid;
+    gap: 40px 48px;
+  }
+  article {
+    display: grid;
+    gap: 10px;
+    align-content: start;
+  }
+  .rule {
+    width: 40px;
+    height: 2px;
+    background: var(--gold);
+  }
+  article h2 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 26px;
+    line-height: 1.2;
+  }
+  article p {
+    color: var(--ink-2);
+  }
+  .gallery {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 12px;
+    scrollbar-width: thin;
+  }
+  .gallery img {
+    flex: none;
+    width: min(60vw, 260px);
+    scroll-snap-align: center;
+    border-radius: 28px;
+    box-shadow: var(--shadow);
+  }
+  .pro {
+    padding: clamp(48px, 7vw, 88px) clamp(24px, 5vw, 72px);
+    border-radius: 24px;
+    overflow: hidden;
+  }
+  .pro :global(h2) {
+    color: var(--on-night);
+  }
+  .pro :global(p) {
+    color: var(--on-night-2);
+  }
+  .pro ul {
+    display: grid;
+    gap: 14px;
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .pro li {
+    list-style: none;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .pro li::before {
+    content: "";
+    flex: none;
+    width: 7px;
+    height: 7px;
+    translate: 0 -2px;
+    rotate: 45deg;
+    background: var(--gold);
+  }
+  .last {
+    padding-bottom: var(--section);
+  }
+  .link {
+    color: var(--gold-ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .cta {
+    margin-top: 10px;
+  }
+  @media (min-width: 760px) {
+    .features {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 960px) {
+    .layout {
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: end;
+    }
+    .features {
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .gallery {
+      justify-content: center;
+      overflow: visible;
+    }
+  }
+</style>

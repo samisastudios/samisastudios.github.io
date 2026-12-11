@@ -1,0 +1,65 @@
+---
+// Long text pages (privacy policies): a paper header, one readable column.
+import Base from "./Base.astro";
+import Header from "../components/Header.astro";
+
+interface Props {
+  title: string;
+  description?: string;
+  h1: string;
+  date: string;
+}
+const { title, description, h1, date } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <Header tone="paper" />
+  <main id="main" class="prose">
+    <h1>{h1}</h1>
+    <p class="date">{date}</p>
+    <slot />
+  </main>
+</Base>
+
+<style>
+  .prose {
+    max-width: 700px;
+    margin-inline: auto;
+    padding: clamp(40px, 7vw, 88px) var(--gut) var(--section);
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: clamp(32px, 4.6vw, 48px);
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+  .date {
+    margin: 10px 0 36px;
+    color: var(--ink-3);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+  }
+  .prose :global(h2) {
+    margin: 40px 0 10px;
+    font-family: var(--display);
+    font-weight: 400;
+    font-size: 25px;
+    line-height: 1.25;
+  }
+  .prose :global(p),
+  .prose :global(li) {
+    margin-bottom: 12px;
+  }
+  .prose :global(ul) {
+    padding-left: 22px;
+  }
+  .prose :global(li::marker) {
+    color: var(--gold-ink);
+  }
+  .prose :global(a) {
+    color: var(--gold-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
