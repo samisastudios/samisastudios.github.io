@@ -1,0 +1,168 @@
+---
+// Barakah Beads Pro on the app page: the widget, the extra designs, longer history.
+// Design pictures are the app's own backgrounds; arch and star designs are left out (owner rule).
+import { Image } from "astro:assets";
+import { app } from "../copy/site";
+import SectionHead from "./SectionHead.astro";
+import widgets from "../assets/barakah-beads/pro-widgets.webp";
+import arabesque from "../assets/barakah-beads/design-arabesque.webp";
+import eucalyptus from "../assets/barakah-beads/design-eucalyptus.webp";
+import roseLeaves from "../assets/barakah-beads/design-rose-leaves.webp";
+import roseGarden from "../assets/barakah-beads/design-rose-garden.webp";
+import midnightLeaves from "../assets/barakah-beads/design-midnight-leaves.webp";
+import oliveBranch from "../assets/barakah-beads/design-olive-branch.webp";
+
+const pro = app.page.pro;
+const pictures = [arabesque, eucalyptus, roseLeaves, roseGarden, midnightLeaves, oliveBranch];
+const designs = pro.designs.names.map((name, i) => ({ name, src: pictures[i]! }));
+---
+
+<section class="pro band-primary" aria-labelledby="pro-h">
+  <div class="inner">
+    <SectionHead title={pro.h2} lead={pro.body} />
+
+    <div class="widget">
+      <Image src={widgets} alt={pro.widget.alt} widths={[360, 540, 720]} sizes="(min-width: 860px) 360px, 80vw" loading="lazy" />
+      <div class="text">
+        <span class="rule" aria-hidden="true"></span>
+        <h3>{pro.widget.h3}</h3>
+        <p>{pro.widget.body}</p>
+      </div>
+    </div>
+
+    <div class="designs">
+      <div class="text">
+        <span class="rule" aria-hidden="true"></span>
+        <h3>{pro.designs.h3}</h3>
+        <p>{pro.designs.body}</p>
+      </div>
+      <ul class="strip">
+        {
+          designs.map((d) => (
+            <li>
+              <Image src={d.src} alt="" widths={[160, 240, 320]} sizes="(min-width: 860px) 150px, 31vw" loading="lazy" />
+              <span>{d.name}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="history text">
+      <span class="rule" aria-hidden="true"></span>
+      <h3>{pro.history.h3}</h3>
+      <p>{pro.history.body}</p>
+    </div>
+
+    <p class="note">{pro.note}</p>
+  </div>
+</section>
+
+<style>
+  .pro {
+    overflow: hidden;
+    border-radius: 24px;
+  }
+  .inner {
+    display: grid;
+    gap: clamp(48px, 7vw, 88px);
+    padding: clamp(48px, 7vw, 88px) clamp(20px, 5vw, 72px);
+  }
+  .pro :global(h2) {
+    color: var(--color-on-primary);
+  }
+  .pro :global(.head p) {
+    color: var(--color-on-primary-muted);
+  }
+  .inner > :global(.head) {
+    margin-bottom: 0;
+  }
+  .text {
+    display: grid;
+    gap: 12px;
+    align-content: center;
+  }
+  .rule {
+    width: 40px;
+    height: 2px;
+    background: var(--color-accent);
+  }
+  h3 {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: clamp(26px, 3vw, 36px);
+    line-height: 1.15;
+    color: var(--color-on-primary);
+  }
+  .text p {
+    max-width: 44ch;
+    color: var(--color-on-primary-muted);
+  }
+  .widget {
+    display: grid;
+    gap: 32px;
+    justify-items: center;
+  }
+  .widget img {
+    width: min(100%, 360px);
+    filter: drop-shadow(var(--shadow-picture));
+  }
+  .designs {
+    display: grid;
+    gap: 28px;
+  }
+  .strip {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 8px;
+    scrollbar-width: none;
+  }
+  .strip li {
+    list-style: none;
+    flex: none;
+    display: grid;
+    gap: 10px;
+    width: min(31vw, 150px);
+    scroll-snap-align: start;
+  }
+  .strip img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: var(--shadow-picture);
+  }
+  .strip span {
+    font-size: var(--text-sm);
+    color: var(--color-on-primary-muted);
+  }
+  .history {
+    justify-items: center;
+    text-align: center;
+  }
+  .history p {
+    max-width: 52ch;
+  }
+  .note {
+    justify-self: center;
+    padding: 10px 22px;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-accent-hi) 45%, transparent);
+    color: var(--color-accent-hi);
+    font-size: var(--text-sm);
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  @media (min-width: 860px) {
+    .widget {
+      grid-template-columns: 360px 1fr;
+      gap: 72px;
+    }
+    .strip {
+      justify-content: space-between;
+      overflow: visible;
+    }
+  }
+</style>

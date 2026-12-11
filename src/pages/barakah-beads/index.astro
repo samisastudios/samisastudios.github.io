@@ -5,6 +5,7 @@ import Header from "../../components/Header.astro";
 import Button from "../../components/Button.astro";
 import SectionHead from "../../components/SectionHead.astro";
 import AppScreens from "../../components/AppScreens.astro";
+import ProFeatures from "../../components/ProFeatures.astro";
 import { app } from "../../copy/site";
 import icon from "../../assets/barakah-beads/icon.png";
 import garnet from "../../assets/barakah-beads/counter-garnet.webp";
@@ -70,10 +71,7 @@ const gallery = [
     </section>
 
     <section class="wrap sec">
-      <div class="pro band-primary">
-        <SectionHead title={p.pro.h2} lead={p.pro.body} />
-        <ul>{p.pro.points.map((x) => <li>{x}</li>)}</ul>
-      </div>
+      <ProFeatures />
     </section>
 
     <section class="wrap sec last">
@@ -157,38 +155,6 @@ const gallery = [
     scroll-snap-align: center;
     border-radius: 28px;
     box-shadow: var(--shadow);
-  }
-  .pro {
-    padding: clamp(48px, 7vw, 88px) clamp(24px, 5vw, 72px);
-    border-radius: 24px;
-    overflow: hidden;
-  }
-  .pro :global(h2) {
-    color: var(--color-on-primary);
-  }
-  .pro :global(p) {
-    color: var(--color-on-primary-muted);
-  }
-  .pro ul {
-    display: grid;
-    gap: 14px;
-    max-width: 560px;
-    margin-inline: auto;
-  }
-  .pro li {
-    list-style: none;
-    display: flex;
-    gap: 14px;
-    align-items: baseline;
-  }
-  .pro li::before {
-    content: "";
-    flex: none;
-    width: 7px;
-    height: 7px;
-    translate: 0 -2px;
-    rotate: 45deg;
-    background: var(--color-accent);
   }
   .last {
     padding-bottom: var(--space-section);

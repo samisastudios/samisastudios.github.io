@@ -101,12 +101,22 @@ export const app = {
     ],
     pro: {
       h2: "Barakah Beads Pro",
-      body: "Everything above is free. One optional payment, with no subscription, adds:",
-      points: [
-        "A home screen widget: tap + to count without opening the app",
-        "9 more designs, 14 in all",
-        "Months and years in History, with totals for each dhikr",
-      ],
+      body: "Everything above is free. One optional payment, with no subscription, adds three things.",
+      note: "One payment through Google Play. No subscription.",
+      widget: {
+        h3: "Count from your home screen",
+        body: "Add the Barakah Beads widget and tap + to count without opening the app. Pick the size that fits, in your own colors or over a photo.",
+        alt: "Barakah Beads widgets in seven sizes, each with a + button and a progress bar",
+      },
+      designs: {
+        h3: "9 more designs, 14 in all",
+        body: "Calm backgrounds for the counter and the whole app: rich patterns, soft leaves and painted roses.",
+        names: ["Arabesque", "Eucalyptus", "Rose leaves", "Rose garden", "Midnight leaves", "Olive branch"],
+      },
+      history: {
+        h3: "Your months and years",
+        body: "History opens up beyond the week: see each month and each year, with totals for each dhikr.",
+      },
     },
     privacy: {
       h2: "Private by design",
