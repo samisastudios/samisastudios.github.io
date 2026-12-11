@@ -33,7 +33,7 @@ export const home = {
   featured: { h2: "From the collection", all: "See every product" },
   about: {
     h2: "A small studio, made with care",
-    body: "Find our printables on Gumroad, Payhip and MintLink, and Barakah Beads on Google Play. Questions are always welcome.",
+    body: "Find our printables on Gumroad, or on MintLink if you are in India, and Barakah Beads on Google Play. Questions are always welcome.",
   },
 } as const;
 
@@ -52,6 +52,8 @@ export const product = {
   what: "What's inside",
   more: "You may also like",
   back: "Back to the shop",
+  inIndia: "In India? Pay in ₹ on MintLink",
+  outsideIndia: "Outside India? Get it on Gumroad",
 } as const;
 
 export const stores: Record<string, string> = {

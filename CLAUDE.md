@@ -31,6 +31,8 @@ npm run preview
 - `src/content/products.json` and `src/assets/products/*.webp` are written by the studio's export
   (`uv run python scripts/export_site.py --dest ../samisastudios.github.io`, run in the studio repo). Never hand-edit them.
 - New product type → add it to `src/data/categories.ts` (the build fails otherwise).
+- Buy buttons (owner 2026-12-11): one main shop + "In India? Pay in ₹ on MintLink" — rule in `src/lib/stores.ts`
+  (kind's shop order; Payhip only when it leads, i.e. sticker kits; India-only products list there). Footer: no Payhip.
 - Home page picks: `src/data/featured.ts`.
 
 ## Fixed addresses — never move

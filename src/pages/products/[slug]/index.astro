@@ -9,6 +9,7 @@ import ProductGrid from "../../../components/ProductGrid.astro";
 import { brand, product as copy, shop, stores } from "../../../copy/site";
 import { categoryOf, itemLabel } from "../../../data/categories";
 import { allProducts } from "../../../lib/products";
+import { buyLinks } from "../../../lib/stores";
 
 export const getStaticPaths = (async () => {
   const products = await allProducts();
@@ -23,6 +24,7 @@ const d = product.data;
 const category = categoryOf(d.type);
 const og = await getImage({ src: d.image, width: 800, format: "jpeg" });
 const lead = d.free ? copy.getFree : copy.buy;
+const buy = buyLinks(product);
 ---
 
 <Base title={`${d.title} · ${brand.name}`} description={d.summary} image={og.src}>
@@ -49,12 +51,13 @@ const lead = d.free ? copy.getFree : copy.buy;
         </p>
         <p>{d.summary}</p>
         <div class="buy">
+          <Button href={buy.main.url} external>{`${lead} ${stores[buy.main.platform] ?? buy.main.platform}`}</Button>
           {
-            d.stores.map((s, i) => (
-              <Button href={s.url} variant={i === 0 ? "gold" : "ghost"} external>
-                {`${lead} ${stores[s.platform] ?? s.platform}`}
-              </Button>
-            ))
+            buy.alt && (
+              <a class="alt" href={buy.alt.url} rel="noopener" target="_blank">
+                {buy.alt.platform === "mintlink" ? copy.inIndia : copy.outsideIndia}
+              </a>
+            )
           }
         </div>
       </div>
@@ -142,8 +145,15 @@ const lead = d.free ? copy.getFree : copy.buy;
   .buy {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    align-items: center;
+    gap: 12px 24px;
     margin-top: 8px;
+  }
+  .alt {
+    color: var(--color-accent-hi);
+    font-size: 15px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
   }
   .sec {
     padding-top: var(--space-section);
